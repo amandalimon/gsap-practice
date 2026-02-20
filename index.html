@@ -1,0 +1,148 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>gsap practice</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- timeline animations + text animation -->
+    <section id="section1">
+      <div>
+        <h1>amandalimon</h1>
+        <i class="ri-menu-3-fill"></i>
+      </div>
+      <nav>
+        <h3>About</h3>
+        <h3>Work</h3>
+        <h3>Services</h3>
+        <h3>Resume</h3>
+        <h3>Contact</h3>
+        <i class="ri-close-large-line"></i>
+      </nav>
+    </section>
+    <!-- scrolling text animation -->
+    <section id="section2">
+      <div class="move">
+        <div class="marque">
+          <h1>THRIVE BEYOND LIMITS</h1>
+          <i class="ri-arrow-right-double-line"></i>
+        </div>
+        <div class="marque">
+          <h1>THRIVE BEYOND LIMITS</h1>
+          <i class="ri-arrow-right-double-line"></i>
+        </div>
+        <div class="marque">
+          <h1>THRIVE BEYOND LIMITS</h1>
+          <i class="ri-arrow-right-double-line"></i>
+        </div>
+        <div class="marque">
+          <h1>THRIVE BEYOND LIMITS</h1>
+          <i class="ri-arrow-right-double-line"></i>
+        </div>
+      </div>
+    </section>
+    <!-- custom cursor animation + svg reveal -->
+    <section id="section3">
+      <div id="imageDiv">
+        <div id="cursor"></div>
+        <svg
+          id="revealSvg"
+          viewBox="0 0 1000 600"
+          preserveAspectRatio="xMidYMid slice"
+        >
+          <defs>
+            <filter id="grayscale">
+              <feColorMatrix type="saturate" values="0" />
+            </filter>
+
+            <filter id="water">
+              <feTurbulence
+                id="turbulence"
+                type="fractalNoise"
+                baseFrequency="0.012"
+                numOctaves="2"
+                seed="2"
+                result="noise"
+              />
+              <feDisplacementMap
+                in="SourceGraphic"
+                in2="noise"
+                scale="35"
+                xChannelSelector="R"
+                yChannelSelector="G"
+              />
+            </filter>
+
+            <mask id="revealMask">
+              <rect width="100%" height="100%" fill="black" />
+              <g filter="url(#water)">
+                <circle
+                  id="maskCircle"
+                  cx="500"
+                  cy="300"
+                  r="0"
+                  fill="white"
+                ></circle>
+              </g>
+            </mask>
+          </defs>
+
+          <image
+            href="https://images.pexels.com/photos/33547203/pexels-photo-33547203.jpeg"
+            x="0"
+            y="0"
+            width="1000"
+            height="600"
+            filter="url(#grayscale)"
+            opacity="0.75"
+            preserveAspectRatio="xMidYMid slice"
+          />
+
+          <image
+            href="https://images.pexels.com/photos/33547203/pexels-photo-33547203.jpeg"
+            x="0"
+            y="0"
+            width="1000"
+            height="600"
+            mask="url(#revealMask)"
+            preserveAspectRatio="xMidYMid slice"
+          />
+        </svg>
+      </div>
+    </section>
+    <!-- svg animations -->
+    <section id="section4">
+      <div id="string">
+        <svg id="svg" width="100%" height="200">
+          <path id="path" stroke="white" fill="transparent" />
+        </svg>
+      </div>
+    </section>
+    <!-- basics + scrollTrigger -->
+    <section id="section5">
+      <h1>jigsaw falling into place</h1>
+    </section>
+    <section id="section6">
+      <div id="box6"></div>
+    </section>
+    <section id="section7">
+      <div id="box7"></div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/ScrollTrigger.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
